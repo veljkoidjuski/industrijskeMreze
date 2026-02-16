@@ -1,0 +1,297 @@
+\input amstex
+\input eplain
+
+\font\twentyrm=wncyr10 at 16.67pt
+\font\sixteenrm=wncyr10 at 13.3pt
+\font\fourteenrm=wncyr10 at 11.67pt
+\font\tenrm=wncyr10
+\font\sevenrm=wncyr7
+\font\fiverm=wncyr5
+
+\font\lat=cmr10
+
+\font\tenit=wncyr10
+\font\sevenit=wncyi7
+\font\fiveit=wncyr5
+
+\def\fbox#1{%
+  \vbox{%
+    \hrule
+    \hbox{%
+      \vrule
+      \kern3pt
+      \vbox{\kern3pt #1\kern3pt}%
+      \kern3pt
+      \vrule
+    }%
+    \hrule
+  }%
+}
+
+
+
+\def\startcenter{%
+  \par
+  \begingroup
+  \leftskip=0pt plus 1fil
+  \rightskip=\leftskip
+  \parindent=0pt
+  \parfillskip=0pt
+}
+\def\stopcenter{%
+  \par
+  \endgroup
+}
+\long\def\centerpars#1{\startcenter#1\stopcenter}
+
+
+\def\section#1
+{
+\vskip2\baselineskip
+\centerpars{\lsstyle #1}
+\vskip\baselineskip
+}
+
+\def\subsection#1
+{
+\vskip\baselineskip
+{\lsstyle #1.}
+}
+
+\def\toqeadline
+{
+\vskip\baselineskip
+\centerline{SADRZHAJ}
+\vskip\baselineskip
+}
+
+\beginpackages
+\usepackage[letterspace=150]{letterspace}
+\usepackage{graphicx}
+\endpackages
+
+\hcorrection{3.35mm}
+
+\pdfpagewidth=210mm
+\pdfpageheight=297mm
+
+\newdimen\mywidth
+\mywidth=0.35\hsize
+
+\magnification=\magstep1
+
+\def\logo@{}
+\def\inslogo@{}
+\documentstyle{amsppt}
+\noindent
+\hbox to \hsize{
+\vbox{\hsize=\mywidth
+\vfill
+\noindent\includegraphics[keepaspectratio, width=0.35\hsize]{logo.png}
+\vfill
+}
+\hfill
+\vbox{\hsize=\mywidth
+\rightline{\lsstyle SREDNJA TEHNICHKA SHKOLA}
+\rightline{Trg cara Lazara 4}
+\rightline{25000 Sombor}
+}
+}
+
+\vskip6\baselineskip
+
+\centerline{\twentyrm \lsstyle SEMINARSKI RAD}
+
+\vskip10\baselineskip
+
+\noindent Predmet: Raqunari u sistemima upravljanja
+\vskip\baselineskip
+\noindent{\twentyrm \lsstyle Tema:\vskip0.5\baselineskip \rightline{Industrijske raqunarske mrezhe}}
+
+
+\vskip12\baselineskip
+
+\noindent\hbox to \hsize{
+\vbox to 6\baselineskip{\hsize=\mywidth
+\fbox{
+\noindent Mentori:\linebreak
+\phantom{m}1.\phantom{m}Marijana\phantom{m}Bogdanovic1\linebreak\linebreak\phantom{3. Aleksandar Dedic1}
+\vfill
+}
+}
+\hfill
+\vbox to 6\baselineskip{\hsize=\mywidth
+\fbox{
+\noindent Autori:\linebreak
+\phantom{m}1.\phantom{m}Veljko\phantom{m}Idjushki\linebreak
+\phantom{m}2.\phantom{m}Luka\phantom{m}Kljajic1\linebreak
+\phantom{m}3.\phantom{m}Aleksandar\phantom{m}Dedic1
+\vfill
+}
+}
+}
+
+\hbox to \hsize
+{
+\vbox to 1\baselineskip{\hsize=\mywidth
+\noindent U Somboru
+}\hfill \vbox to 1\baselineskip{\hsize=\mywidth
+\rightline{februara 2026.}
+}
+}
+\vfill
+
+\pagebreak
+
+\vskip\baselineskip
+\centerline{\lsstyle SADRZHAJ}
+\vskip\baselineskip
+\readtocfile
+
+\pagebreak
+
+\section{UVOD}
+\writetocentry{section}{\rm Uvod}
+
+Industrijska automatika je doz1ivela dubok preobraz1aj tokom pret-hodnog veka. Evoluirala je od mehaniqki i pneumat\/ski kontrolisanih sistema do naprednih elektronskih mrez1a. Kako su industrijski procesi postajali sve kompleksniji, rasla je potreba za stabilnim, brzim i standardizovanim povezivanjem ured1aja u mrez1u. Industrijske mrez1e postale su osnova proizvodnog procesa omoguc1ivxi komunikaciju davaqa, aktuatora, kontrolera, {\lat HMI}...
+
+Iz tog razloga, osmixljena je posebna, stratifikovana struktura mre-z1e naroqito za potrebe industrije.
+
+\section{HIJERARHIJSKA STRUKTURA\linebreak INDUSTRIJSKIH KOMUNIKACIONIH SISTEMA}
+\writetocentry{section}{\rm Hijerarhijska struktura industrijskih komunikacionih sistema}
+
+\centerline{\includegraphics[keepaspectratio, width=0.6\hsize]{1.png}}
+\centerline{\sevenrm Slika 1. \lsstyle Hijerarhijska struktura IKS}
+\vskip\baselineskip
+
+Industrijski automatizacioni sistemi organizovani su u vishe hijerarhijskih nivoa kako bi se omoguc1ila jasna podela funkcija i efikasna komunikacija izmed1u razliqitih delova sistema. Svaki nivo ima svoje zadatke, tip ured1aja i specifiqne zahteve u pogledu brzine prenosa, vremena odziva i koliqine podataka. Osnovna struktura obuhvata: {\lsstyle nivo polja, kontrolni nivo i informacioni nivo}.
+
+\subsection{Nivo polja}
+\writetocentry{subsection}{\rm Nivo polja}
+Nivo polja predstavlja najniz1i nivo hijerarhije automatizacije i direktno je povezan sa tehnoloshkim procesom. Na ovom nivou nalaze se davaqi i aktuatori koji omoguc1avaju prikupljanje podataka i izvrshavanje komandi. Zadatak nivoa polja je prenos informacija izmed1u proizvodnog procesa i kontrolera. Podaci mogu biti:
+
+--- digitalni,
+
+--- analogni.
+
+Komunikacija je vremenski kritiqna i mora biti pouzdana. Poruke su kratke, a razmena podataka se qesto vrshi cikliqno u taqno odred1enim vremenskim intervalima kako bi se obezbedila stabilnost procesa.
+
+\subsection{Komunikacioni standardi na nivou polja}
+\writetocentry{subsection}{\rm Komunikacioni standardi na nivou polja}
+Koriste se paralelne i serijske veze poput strujne petlje od $20\text{\lat mA}$. Najqesh\/c1i serijski standardi su:
+
+--- {\lat RS232},
+
+--- {\lat RS422},
+
+--- {\lat RS485}.
+
+Najqex\/c1i paralelni standard je {\lat IEEE488}.
+Ovi standardi omoguc1ili su pouzdanu taqka---taqka komunikaciju i predstavljali osnovu za razvoj industrijskih magistrala. Savremeni sistemi polja koriste {\lat fieldbus} mre-zhe, koje omoguc1avaju povezivanje vec1eg broja inteligentnih ured1aja u distribuiran sistem upravljanja. Karakteristike ovih mrezha su:
+
+--- mala veliqina poruka,
+
+--- kratko vreme odziva,
+
+--- rad u vremenski osetljivim uslovima,
+
+--- visoka pouzdanost.
+
+\subsection{Podnivo elemenata}
+\writetocentry{subsection}{\rm Podnivo elemenata}
+Podnivo elemenata qine osnovni fiziqki ured1aji sistema:
+
+--- motori,
+
+--- ventili,
+
+--- releji,
+
+--- senzori.
+
+Ovi elementi direktno utiqu na proces i predstavljaju najnizhi sloj hijerarhije. Oni primaju upravljaqke signale i shalju informacije o stanju sistema.
+
+\subsection{Kontrolni nivo}
+\writetocentry{subsection}{\rm Kontrolni nivo}
+Kontrolni nivo sluz1i za tok apstraktnijih podataka --- programskog koda, promenljivih i sl. Tipiqno je on {\lat peer-to-peer} mrezha izmed1u upravl1aqkih elemenata. Uloga mu je da koordinixe i sinhronizuje upravljanje razliqitim jedinicama u procesu proizvodn1e. U okviru n1ega izdvajaju se {\lsstyle c1elijski} i {\lsstyle podruqni} nivo.
+
+\subsection{Informacioni nivo}
+\writetocentry{subsection}{\rm Informacioni nivo}
+Informacioni nivo predstavlja najvixi nivo hijerarhije komunikacionog sistema. On upravl1a celokupnim automatizacionim sistemom prikupljajuc1i upravl1aqke podatke sa svih radnih podruqja (posredstvom podruqnog podnivoa kontrolnog nivoa). Tu postoje velike mrez1e poput {\lat Ethernet WAN}.
+
+\pagebreak
+
+\section{NAQINI PRENOSA PODATAKA}
+\writetocentry{section}{\rm Naqini prenosa podataka}
+Prenos podataka moz1e biti analogni ili digitalni, asinhroni ili sinhroni. Pri asinhronom prenosu podaci se xal1u pomoc1u start i stop kodova, pri qemu se jedinice (npr. bitovi) mogu slati potpuno nezavisno, u neujednaqenim intervalima. Sinhroni prenos pakuje jedinice u blokove i qini prenos vremenski efikasnijim jer su taktovi predajnika i prijemnika usklad1eni (nema potrebe za sinhronizacijom pri prijemu).
+
+Prenos moz1e biti {\lat baseband}, {\lat  broadband} ili {\lat carrierband}.
+
+--- {\lat \lsstyle Baseband} prenosi signal bez frekvencijske translacije.
+
+--- {\lat \lsstyle Broadband} koristi opseg frekvencija podeljen na vishe ,,kanala''.
+
+--- {\lat \lsstyle Carrierband} koristi jednu nosec1u frekvenciju za prenos i prijem podataka.
+
+\subsection{Prenosni mediji}
+\writetocentry{subsection}{\rm Prenosni medijumi}
+Najqex\/c1e se koriste bakarni kablovi, ali se koriste i optiqka vlakna i bez1iqne tehnologije.
+
+{\lsstyle Koaksijalni kabl} omoguc1ava prenos velikom brzinom na par kilometara, jeftin je i lak za instalaciju.
+
+
+{\lsstyle Upredene parice} su jox jeftinije, ali manjeg prenosnog kapacite-ta i slabije zashtite od elektromagnetnih smetnji.
+
+
+{\lsstyle Optiqki kabl} ima veoma velik prenosni kapacitet i otpornost na smetnje, ali je skuplji i sloz1eniji za instalaciju. Kod optiqkog prenosa digitalni podaci predstavljeni su svetlosnim impulsima.
+
+{\lsstyle Bez1iqna komunikacija} qesto se koristi u mobilnim ili privremenim meren1ima.
+
+\subsection{Savremeni industrijski komunikacioni sistemi}
+\writetocentry{subsection}{\rm Savremeni industrijski komunikacioni sistemi}
+Danas se u mernim i automatizacionim sistemima najqex\/c1e koriste klasiqne veze i analogni standard $4$---$20\text{\lat mA}$. On omoguc1ava da ured1aji razliqitih proizvod1aqa rade zajedno, ali prenosi samo jedan komad informacije o proizvodnom procesu. Digitalne mrez1e omoguc1avaju prenos vixe podataka, ali otez1avaju povezivan1e razliqitih ured1aja.
+
+\section{MREZ1NE TOPOLOGIJE}
+\writetocentry{section}{\rm Mrez1ne topologije}
+
+U vec1im mrez1ama, jedan kabl ne moz1e zadovoljiti potrebe umrez1a-van1a. Zbog toga se osmixljaju mrez1ne topologije kako bi se zahtevi umrez1avanja ispunili.
+
+\subsection{Mrez1ni ured1aji}
+\writetocentry{subsection}{\rm Mrez1ni ured1aji}
+Realizacija odred1enih mrez1nih topologija zahteva naroqite ured1aje:
+
+--- {\lsstyle repetitori} --- pojaqavaqi, kompenzuju slabljenje signala i pru-z1aju uslugu (elekriqkog) baferovan1a;
+
+--- {\lsstyle ruteri} --- odred1uju put paketa podataka kroz mrez1u;
+
+--- {\lsstyle mrez1ni mostovi} --- povezuju sliqne mrez1ne segmente u jednu mrez1u;
+
+--- {\lsstyle mrez1ne kapije} --- nalik mostu, ali kompleksnije, omoguc1avaju tok podataka izmed1u mrez1a razliqitih arhitektura.
+
+\subsection{Zvezdasta topologija}
+\writetocentry{subsection}{\rm Zvezdasta topologija}
+Osnova zvezdaste mrez1e je centralni kontroler --- {\lsstyle hab} --- na koji su svi ured1aji povezani. Lako je povezati vixe zvezdastih mrez1a u jednu mrez1u (povezivanjem habova), ali je ukupan broj ured1aja ograniqen ukupnim brojem portova na habovima. Prekid rada jednog ured1aja ili povezivan1e novog ured1aja nemaju uticaja na rad mrez1e, ali prekid rada haba izaziva pad cele mrez1e.
+
+\subsection{Topologija magistrale}
+\writetocentry{subsection}{\rm Topologija magistrale}
+Svaki ured1aj povezan je na zajedniqki komunikacioni kanal --- magistralu. Poslate poruke vidi svaki ured1aj, a prihvata onaj kome je upuc1en na osnovu adrese. Prekid rada jednog ured1aja ni u ovoj topologiji ne izaziva pad mrez1e.
+
+\subsection{Prstenasta topologija}
+\writetocentry{subsection}{\rm Prstenasta topologija}
+Mrez1e u obliku prstena ne zahtevaju naroqite mrez1ne ured1aje, vec1 je dovol1no qvorove mrez1e povezati u krug. Podaci se xal1u od ured1aja do ured1aja po prstenu, dok ne stignu do cil1a. Prekid rada jednog ured1aja izaziva pad cele mrez1e ukoliko ne postoji poseban mehanizam oporavka.
+\vskip1\baselineskip
+U industriji se danas najqex\/c1e koriste hibridne topologije zasnovane na zvezdama i magistralama (poput {\lsstyle topologije stabla}). Tako se mogu lako formirati ogromne mrez1e s hil1adama ured1aja.
+
+\section{ZAKLJUQAK}
+\writetocentry{section}{\rm Zakljuqak}
+
+Industrijske komunikacione mrez1e osnova su savremene automatiza-cije i omoguc1avaju brzu, pouzdanu i organizovanu razmenu podataka izme-d1u razliqitih delova proizvodnog sistema. Stratifikovana struktura obezbed1uje jasnu podelu uloga u okviru mrez1e, a izbor odgovarajuc1ih prenosnih medijuma i mrez1nih topologija utiqe na stabilnost i bezbednost rada sistema.
+
+S razvojem tehnologije industrijske mrez1e postaju sve fleksibilnije i sposobnije da odgovore na zahteve proizvodnje. Njihov razvoj kljuqan je za dal1i razvoj automatizacije u celini.
+
+\section{LITERATURA}
+\writetocentry{section}{\rm Literatura}
+
+{\lat Djiev, S: Industrial Networks for Communication and Control\rm, Koxice: Tehni-qki univerzitet Koxice, 2002.
+
+\bye
